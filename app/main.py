@@ -1,8 +1,8 @@
 """
-위기 감시(Crisis Watch v2, Extreme Scenario Stage Monitor)
+Crisis Watch v2 (Extreme Scenario Stage Monitor)
 
-ASCII 아키텍처
-==============
+ASCII Architecture
+==================
   +-------------------+        +--------------------------+
   |  MonitorConfig    | -----> |  Data Fetchers           |
   |  (tickers, flags) |        |  yfinance / FRED(PDR)    |
@@ -32,15 +32,15 @@ ASCII 아키텍처
   |  console + JSON   |
   +-------------------+
 
-개요:
-(1) 극단 시나리오 내러티브가 참이라고 가정하고, 섹션 점수(A~F)와 단계 분류를 생성
-(2) 시장 데이터(yfinance): USDKRW, KOSPI, VIX, KRE(지역은행 ETF), VNQ/리츠 등
-(3) FRED(선택): SOFR, 금융스트레스 지수 등 (pandas-datareader DataReader)
-(4) 룰 기반 스코어링: 각 지표의 임계치 초과 시 점수 누적
-(5) 조기경보(YELLOW): 완화 임계치로 초기 위험 신호 표시
-(6) 출력: 콘솔 리포트 + JSON 저장 + PNG 시각화 + (옵션) 텔레그램 알림
-(7) 자동 스냅샷: Stage D/E 진입 시 30일 비교 분석 저장
-(8) 선택: manual_event_feed.json을 통한 "regime shift" 신호(F)
+Overview:
+(1) Assumes an extreme scenario narrative and generates stage scores (A-F) plus a stage classification.
+(2) Market data via yfinance: USDKRW, KOSPI, VIX, KRE, VNQ/REITs, and more.
+(3) FRED (optional): SOFR, financial stress index, via pandas-datareader DataReader.
+(4) Rule-based scoring: thresholds add points and hits.
+(5) Early warning (YELLOW): softer thresholds for initial drift.
+(6) Outputs: console report + JSON snapshots + PNG visuals + (optional) Telegram alerts.
+(7) Auto snapshots: save 30-day comparison analysis when Stage D/E enters.
+(8) Optional manual_event_feed.json for regime-shift signals (Stage F).
 
 Optional env:
   TELEGRAM_BOT_TOKEN
